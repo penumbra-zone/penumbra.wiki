@@ -5,7 +5,6 @@
 - [ ] Add droplet to database trusted sources in DO
 - [ ] Add team member SSH keys to droplet
 - [ ] Create A record in Namecheap for testnet DNS
-- [ ] Create database cluster in DO
 - [ ] Configure Caddy (./config/Caddyfile in repo will need the correct domain name set)
 - [ ] `git clone https://github.com/penumbra-zone/penumbra.git`
 - [ ] `sudo apt-get install python3 docker-compose build-essential pkg-config libssl-dev clang libclang-dev`
