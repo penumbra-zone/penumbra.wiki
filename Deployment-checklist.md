@@ -19,7 +19,7 @@
 - [ ] Update `discord-addresses` file using the Galileo bot (`cargo run --release history --channel <channel>`)
 - [ ] Create a new `testnet/<moon>/allocations.csv` file describing the initial genesis allocations for this testnet (make sure all current team members have some assets!)
 - [ ] Update the README to mention the git tag
-- [ ] Create new git tag e.g. `006-orthosie`, push to shared remote: `git tag -a <tag_name>` - must be annotated tag
+- [ ] Create new git tag e.g. `006-orthosie`, push to shared remote: `git tag -a <tag_name>` - must be annotated tag for Vergen build
 - [ ] `cd penumbra` and check out new git tag on DO droplet
 - [ ] Install any new apt dependencies
 - [ ] Archive the old configs: `mv ~/.penumbra/testnet_data ~/.penumbra-MOON`
