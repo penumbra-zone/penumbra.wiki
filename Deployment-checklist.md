@@ -28,4 +28,4 @@
 - [ ] Start the prod docker-compose: `docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build`
 - [ ] Make an announcement 🎉
 - [ ] Make GH release object
-- [ ] Bounce galileo: stop, do pcli wallet reset, restart
+- [ ] Bounce galileo: git checkout latest tag, stop, do pcli wallet reset, restart
