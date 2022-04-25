@@ -27,3 +27,5 @@
 - [ ] Fix permissions or tendermint will immediately crash: `chmod -R 777 ~/.penumbra/testnet_data`
 - [ ] Start the prod docker-compose: `docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build`
 - [ ] Make an announcement 🎉
+- [ ] Make GH release object
+- [ ] Bounce galileo: stop, do pcli wallet reset, restart
