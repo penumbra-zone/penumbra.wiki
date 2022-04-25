@@ -22,9 +22,8 @@
 - [ ] Create new git tag e.g. `006-orthosie`, push to shared remote
 - [ ] `cd penumbra` and check out new git tag on DO droplet
 - [ ] Install any new apt dependencies
-- [ ] Archive the old configs: `cp -r ~/scratch ~/scratch-MOON`
-- [ ] Generate new configs: `cargo run --release --bin pd -- generate-testnet --output-dir ~/scratch/testnet_build`
-- [ ] Fix permissions or tendermint will immediately crash: `chmod -R 777 ~/scratch/testnet_build`
-- [ ] Paste validator private key into `~/scratch/testnet_build/node0/tendermint/config/priv_validator_key.json` (stored in 1Password)
+- [ ] Archive the old configs: `mv ~/.penumbra/testnet_data ~/.penumbra-MOON`
+- [ ] Generate new configs: `cargo run --release --bin pd -- generate-testnet --preserve-chain-id`
+- [ ] Fix permissions or tendermint will immediately crash: `chmod -R 777 ~/.penumbra/testnet_data`
 - [ ] Start the prod docker-compose: `docker-compose -f docker-compose.yml -f docker-compose.prod.yml up -d --build`
 - [ ] Make an announcement 🎉
