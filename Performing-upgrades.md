@@ -1,0 +1,35 @@
+## Chain upgrades in Penumbra
+
+Occasionally the project will make consensus-breaking changes to the protocol. In order for these changes to land on the network, a chain upgrade must be performed.
+
+## Upgrade process abstractly
+At a high level, the upgrade process consists of:
+
+1. Governance proposal submitted, specifying explicit chain halt for halt to occur.
+2. Governance proposal passes.
+3. Chain reaches specified height `n`, nodes stop generating blocks.
+4. Manual upgrade is performed on each validator and fullnode:
+  1. Export state (as backup)
+  2. Install the new version of pd.
+  3. Upgrade state via `pd upgrade`.
+  4. Copy a few files and directories around, clean up CometBFT state.
+  5. Restart node.
+
+Depending on the deployment environment, these steps can differ considerably. Below we document how the upgrade should be performed on the k8s setup used by Penumbra Labs.
+
+### Performing an upgrade on k8s deployment
+
+We assume that a governance proposal has already been passed and the chain halted. At least one validator will CrashLoop. Check the logs for this message: `ERROR penumbra_app::app: chain is halted, refusing to restart!` To perform an upgrade, start with the validators. 
+
+1. Edit the deployment, e.g. `kubectl edit deployment penumbra-devnet-val-0`, and modify the `command:` for both `pd` and `cometbft` containers to be `sleep infinity`. This will allow the pods to exist, with their volumes mounted, but without touching the on-disk storage.
+2. Shell into the `pd` container within the pod, e.g. `kubectl exec -it penumbra-devnet-val-0-56fc8dcd7d-cjwks -c pd -- bash` 
+3. Run the export: `pd export --home /penumbra-config/penumbra-devnet-val-0/node0/pd --export-path /penumbra-config/penumbra-devnet-val-0/full_node_state`
+4. Back up the dir `mv /penumbra-config/penumbra-devnet-val-0/node0/pd /penumbra-config/penumbra-devnet-val-0/backup_dir`
+5. Exit the shell, and edit the deployment again, this time modifying the tag on the container image to be the new version, e.g. `ghcr.io/penumbra-zone/penumbra:vX.Y.Z`.
+6. Shell into the `pd` container again, run the upgrade: `pd upgrade --upgrade-path /penumbra-config/penumbra-devnet-val-0/full_node_state/`
+7. Move the upgraded state into place: `mkdir /penumbra-config/penumbra-devnet-val-0/node0/pd && mv /penumbra-config/penumbra-devnet-val-0/full_node_state/rocksdb /penumbra-config/penumbra-devnet-val-0/node0/pd/`
+8. To copy the CometBFT genesis file, we lack sufficient perms in the pd context. So edit the deployment again, and set spec.container[pd].securityContext.runAsUser=0. Then shell back into pd container and run: `cp /penumbra-config/penumbra-devnet-val-0/full_node_state/genesis.json /penumbra-config/penumbra-devnet-val-0/node0/cometbft/config/genesis.json`
+9. Then we clean up the old CometBFT state: `find /penumbra-config/penumbra-devnet-val-0/node0/cometbft/data/ -mindepth 1 -maxdepth 1 -type d -exec rm -r {} +`
+10. Finally, exit the shell, and re-edit the deployment one last time, restoring the original `command:` lines for pd and cometbft, and also dropping the `runAsUser=0` arg.
+
+Then repeat the process for all validators, then all fullnodes. 
