@@ -15,11 +15,27 @@ At a high level, the upgrade process consists of:
   4. Copy a few files and directories around, clean up CometBFT state.
   5. Restart node.
 
-Depending on the deployment environment, these steps can differ considerably. Below we document how the upgrade should be performed on the k8s setup used by Penumbra Labs.
+Depending on the deployment environment, these steps can differ considerably. 
+
+### Testing an upgrade on local devnet
+Here we document how to test upgrade behavior on your local workstation. 
+
+1. `pd testnet generate --epoch-duration 50 --voting-proposal-blocks 100` to create the network. Shorter epochs means stake bonds faster, and shorter voting periods mean you don't have to wait the default 24h.
+2. Stand up the network in your usual way.
+3. List validators: `pcli q validator list`
+4. Delegate: `pcli tx delegate --to <VALIDATOR_ID> <AMOUNT>`. You want to make sure that your amount is a majority of stake on the devnet, so that your single vote is enough to pass the proposal.
+5. Create proposal for an upgrade: `pcli tx proposal template upgrade-plan > upgrade.toml`. Edit that file to specific a height that's greater than the current height + the voting period, but not so far in the future you don't want to wait around for it.
+6. Submit the proposal: `pcli tx proposal submit --file upgrade.toml`.
+7. Wait for stake to be bonded; monitor with `pcli q chain info -v` (look for epoch rollover).
+8. Vote yes: `pcli tx vote yes --on 0` (we assume id is 0 because this is a devnet).
+9. Wait for proposal to pass; check with `pcli q governance proposal 0 state`.
+
+Once it passes, wait for the chain to halt. You should see in the pd logs: `ERROR penumbra_app::app: chain is halted, refusing to restart!` Then proceed with the migration steps.
+
+
 
 ### Performing an upgrade on k8s deployment
-
-We assume that a governance proposal has already been passed and the chain halted. At least one validator will CrashLoop. Check the logs for this message: `ERROR penumbra_app::app: chain is halted, refusing to restart!` To perform an upgrade, start with the validators. 
+Here we document how the upgrade should be performed on the k8s setup used by Penumbra Labs. We assume that a governance proposal has already been passed and the chain halted. At least one validator will CrashLoop. Check the logs for this message: `ERROR penumbra_app::app: chain is halted, refusing to restart!` To perform an upgrade, start with the validators. 
 
 1. Edit the deployment, e.g. `kubectl edit deployment penumbra-devnet-val-0`, and modify the `command:` for both `pd` and `cometbft` containers to be `sleep infinity`. This will allow the pods to exist, with their volumes mounted, but without touching the on-disk storage.
 2. Shell into the `pd` container within the pod, e.g. `kubectl exec -it penumbra-devnet-val-0-56fc8dcd7d-cjwks -c pd -- bash` 
