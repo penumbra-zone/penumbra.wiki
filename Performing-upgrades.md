@@ -5,7 +5,7 @@ Occasionally the project will make consensus-breaking changes to the protocol. I
 ## Upgrade process abstractly
 At a high level, the upgrade process consists of:
 
-1. Governance proposal submitted, specifying explicit chain halt for halt to occur.
+1. Governance proposal submitted, specifying explicit chain height for halt to occur.
 2. Governance proposal passes.
 3. Chain reaches specified height `n`, nodes stop generating blocks.
 4. Manual upgrade is performed on each validator and fullnode:
