@@ -1,0 +1,14 @@
+This wiki page temporarily supersedes the docs at https://guide.penumbra.zone/main/dev/ibc.html#updating-hermes-config-for-a-new-testnet while we get Hermes up and running again, pending resolution of https://github.com/penumbra-zone/penumbra/issues/3477.
+
+1. Log into Hermes box: `ssh <username>@hermes.penumbra.zone`
+2. `sudo systemctl stop hermes`
+3. `sudo su -l www-data -s /bin/bash`
+4. `cd /var/www/hermes`
+5. Make sure this is the correct hash of the code you expect from the fork: https://github.com/penumbra-zone/hermes Do not hesitate to blow away the repo and clone again to make sure!
+6. `cargo build -r`
+7. Update config TOML file with appropriate chain id.
+8. `cargo run --release --bin hermes -- --config config-osmosis-testnet.toml create channel --a-chain $PENUMBRA_TESTNET_CHAIN_ID --b-chain osmo-test-5 --a-port transfer --b-port transfer --new-client-connection`. Document that info! You'll need it to update the docs, e.g. https://guide.penumbra.zone/main/pcli/transaction.html#ibc-withdrawals
+9. `exit` to drop back to normal user
+10. `sudo vim /etc/systemd/system/hermes.service` and verify the config path is correct.
+11. `sudo systemctl daemon-reload && sudo systemctl restart hermes`
+12. Tail logs: `sudo journalctl -af -u hermes` 
