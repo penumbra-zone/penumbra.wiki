@@ -7,7 +7,7 @@ This wiki page temporarily supersedes the docs at https://guide.penumbra.zone/ma
 5. Make sure this is the correct hash of the code you expect from the fork: https://github.com/penumbra-zone/hermes Do not hesitate to blow away the repo and clone again to make sure!
 6. `cargo build -r`
 7. Update config TOML file with appropriate chain id.
-8. `cargo run --release --bin hermes -- --config config-penumbra-celestia.toml create channel --a-chain $PENUMBRA_TESTNET_CHAIN_ID --b-chain mocha-4 --a-port transfer --b-port transfer --new-client-connection`. Document that info! You'll need it to update the docs, e.g. https://guide.penumbra.zone/main/pcli/transaction.html#ibc-withdrawals
+8. `cargo run --release --bin hermes -- --config config-penumbra-osmosis.toml create channel --a-chain $PENUMBRA_TESTNET_CHAIN_ID --b-chain osmo-test-5 --a-port transfer --b-port transfer --new-client-connection`. Document that info! You'll need it to update the docs, e.g. https://guide.penumbra.zone/main/pcli/transaction.html#ibc-withdrawals
 9. `exit` to drop back to normal user
 10. `sudo vim /etc/systemd/system/hermes.service` and verify the config path is correct.
 11. `sudo systemctl daemon-reload && sudo systemctl restart hermes`
