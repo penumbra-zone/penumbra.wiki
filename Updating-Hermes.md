@@ -1,4 +1,9 @@
-This wiki page temporarily supersedes the docs at https://guide.penumbra.zone/main/dev/ibc.html#updating-hermes-config-for-a-new-testnet while we get Hermes up and running again, pending resolution of https://github.com/penumbra-zone/penumbra/issues/3477.
+This wiki page temporarily supersedes the docs at https://guide.penumbra.zone/main/dev/ibc.html#updating-hermes-config-for-a-new-testnet, so we can document configs that are rapidly changing. As of v0.69.0, we support two testnet IBC setups for Penumbra:
+
+* Penumbra testnet <-> Osmosis testnet
+* Penumbra testnet <-> Noble testnet
+
+If you need to update Hermes, e.g. after a release, follow these steps:
 
 1. Log into Hermes box: `ssh <username>@hermes.penumbra.zone`
 2. `sudo systemctl stop hermes`
@@ -12,3 +17,5 @@ This wiki page temporarily supersedes the docs at https://guide.penumbra.zone/ma
 10. `sudo vim /etc/systemd/system/hermes.service` and verify the config path is correct.
 11. `sudo systemctl daemon-reload && sudo systemctl restart hermes`
 12. Tail logs: `sudo journalctl -af -u hermes` 
+
+Those steps are for the Osmosis setup. For noble, repeat the process with a unique config TOML file, and use the `hermes-noble` service. 
