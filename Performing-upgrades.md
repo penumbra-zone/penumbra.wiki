@@ -9,9 +9,9 @@ At a high level, the upgrade process consists of:
 2. Governance proposal passes.
 3. Chain reaches specified height `n`, nodes stop generating blocks.
 4. Manual upgrade is performed on each validator and fullnode:
-  1. Export state (as backup)
+  1. Export state (as backup) via `pd export`.
   2. Install the new version of pd.
-  3. Upgrade state via `pd upgrade`.
+  3. Upgrade state via `pd migrate`.
   4. Copy a few files and directories around, clean up CometBFT state.
   5. Restart node.
 
