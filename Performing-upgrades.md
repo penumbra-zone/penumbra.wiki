@@ -46,7 +46,8 @@ Here we document how the upgrade should be performed on the k8s setup used by Pe
 7. Move the migrated state into place: `mkdir /penumbra-config/penumbra-devnet-val/node0/pd && mv /penumbra-config/penumbra-devnet-val/pd-exported-state/rocksdb /penumbra-config/penumbra-devnet-val/node0/pd/`
 8. Move the upgrade cometbft state into place: `cp /penumbra-config/penumbra-devnet-val/pd-exported-state/genesis.json /penumbra-config/penumbra-devnet-val/node0/cometbft/config/genesis.json && cp /penumbra-config/penumbra-devnet-val/pd-exported-state/priv_validator_state.json /penumbra-config/penumbra-devnet-val/node0/cometbft/data/priv_validator_state.json`
 9. Then we clean up the old CometBFT state: `find /penumbra-config/penumbra-devnet-val/node0/cometbft/data/ -mindepth 1 -maxdepth 1 -type d -exec rm -r {} +`
-10. Repeat steps 6-9 for the other pods in the statefulset you're working on.
-11. Finally, exit the shell, and restore the working statefulset: `helmfile apply -f helmfile.d/penumbra-devnet.yaml --args --set=maintenanceMode=false --set=image.tag=vX.Y.Z`. Then run `kubectl rollout restart statefulset penumbra-devnet` and monitor the rollout.
+10. Fix permissions for mounted volumes: `chown -R 1000:000 /penumbra-config/penumbra-devnet-val/node0/pd && chown -R 100:100 /penumbra-config/penumbra-devnet-val/node0/cometbft`
+11. Repeat steps 6-10 for the other pods in the statefulset you're working on.
+12. Finally, exit the shell, and restore the working statefulset: `helmfile apply -f helmfile.d/penumbra-devnet.yaml --args --set=maintenanceMode=false --set=image.tag=vX.Y.Z`. Then run `kubectl rollout restart statefulset penumbra-devnet` and monitor the rollout.
 
 Then repeat the process for all validators, then all fullnodes. 
