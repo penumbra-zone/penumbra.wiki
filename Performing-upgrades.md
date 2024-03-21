@@ -45,7 +45,8 @@ Here we document how the upgrade should be performed on the k8s setup used by Pe
 6. Shell into the `pd` container again, run the migration: `pd migration --target-directory /penumbra-config/penumbra-devnet-val/pd-exported-state/`. Make note of the genesis time logged. **You must provide the exact genesis time for the other nodes to upgrade.** Look for a log message like `pd::upgrade: no genesis time provided, detecting a testing setup now=2023-12-09T00:08:24.225277473Z`. Copy the value after `now=`.
 7. Move the migrated state into place: `mkdir /penumbra-config/penumbra-devnet-val/node0/pd && mv /penumbra-config/penumbra-devnet-val/pd-exported-state/rocksdb /penumbra-config/penumbra-devnet-val/node0/pd/`
 8. Move the upgrade cometbft state into place: `cp /penumbra-config/penumbra-devnet-val/pd-exported-state/genesis.json /penumbra-config/penumbra-devnet-val/node0/cometbft/config/genesis.json && cp /penumbra-config/penumbra-devnet-val/pd-exported-state/priv_validator_state.json /penumbra-config/penumbra-devnet-val/node0/cometbft/data/priv_validator_state.json`
-9. Then we clean up the old CometBFT state: `find /penumbra-config/penumbra-devnet-val-0/node0/cometbft/data/ -mindepth 1 -maxdepth 1 -type d -exec rm -r {} +`
-10. Finally, exit the shell, and restore the working statefulset: `helmfile apply -f helmfile.d/penumbra-devnet.yaml --args --set=maintenanceMode=false --set=image.tag=vX.Y.Z`. Then run `kubectl rollout restart statefulset penumbra-devnet` and monitor the rollout.
+9. Then we clean up the old CometBFT state: `find /penumbra-config/penumbra-devnet-val/node0/cometbft/data/ -mindepth 1 -maxdepth 1 -type d -exec rm -r {} +`
+10. Repeat steps 6-9 for the other pods in the statefulset you're working on.
+11. Finally, exit the shell, and restore the working statefulset: `helmfile apply -f helmfile.d/penumbra-devnet.yaml --args --set=maintenanceMode=false --set=image.tag=vX.Y.Z`. Then run `kubectl rollout restart statefulset penumbra-devnet` and monitor the rollout.
 
 Then repeat the process for all validators, then all fullnodes. 
