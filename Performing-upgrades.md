@@ -24,9 +24,9 @@ Here we document how to test upgrade behavior on your local workstation.
 2. Stand up the network in your usual way.
 3. List validators: `pcli q validator list`
 4. Delegate: `pcli tx delegate --to <VALIDATOR_ID> <AMOUNT>`. You want to make sure that your amount is a majority of stake on the devnet, so that your single vote is enough to pass the proposal.
-5. Create proposal for an upgrade: `pcli tx proposal template upgrade-plan > upgrade.toml`. Edit that file to specific a height that's greater than the current height + the voting period, but not so far in the future you don't want to wait around for it.
-6. Submit the proposal: `pcli tx proposal submit --file upgrade.toml`.
-7. Wait for stake to be bonded; monitor with `pcli q chain info -v` (look for epoch rollover).
+5. Wait for stake to be bonded; monitor with `pcli q chain info -v` (look for epoch rollover).
+6. Create proposal for an upgrade: `pcli tx proposal template upgrade-plan > upgrade.toml`. Edit that file to specific a height that's greater than the current height + the voting period, but not so far in the future you don't want to wait around for it.
+7. Submit the proposal: `pcli tx proposal submit --file upgrade.toml --deposit-amount 10000000` (n.b. the `--deposit-amount` flag doesn't parse denoms; see [GH3455](https://github.com/penumbra-zone/penumbra/issues/3455)).
 8. Vote yes: `pcli tx vote yes --on 0` (we assume id is 0 because this is a devnet).
 9. Wait for proposal to pass; check with `pcli q governance proposal 0 state`.
 
