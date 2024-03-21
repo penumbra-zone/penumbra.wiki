@@ -20,7 +20,7 @@ Depending on the deployment environment, these steps can differ considerably.
 ### Testing an upgrade on local devnet
 Here we document how to test upgrade behavior on your local workstation. 
 
-1. `pd testnet generate --epoch-duration 50 --voting-proposal-blocks 100` to create the network. Shorter epochs means stake bonds faster, and shorter voting periods mean you don't have to wait the default 24h.
+1. `pd testnet generate --epoch-duration 50 --proposal-voting-blocks 100` to create the network. Shorter epochs means stake bonds faster, and shorter voting periods mean you don't have to wait the default 24h.
 2. Stand up the network in your usual way.
 3. List validators: `pcli q validator list`
 4. Delegate: `pcli tx delegate --to <VALIDATOR_ID> <AMOUNT>`. You want to make sure that your amount is a majority of stake on the devnet, so that your single vote is enough to pass the proposal.
