@@ -50,4 +50,4 @@ Here we document how the upgrade should be performed on the k8s setup used by Pe
 11. Repeat steps 6-10 for the other pods in the statefulset you're working on.
 12. Finally, exit the shell, and restore the working statefulset: `helmfile apply -f helmfile.d/penumbra-devnet.yaml --args --set=maintenanceMode=false --set=image.tag=vX.Y.Z`. Then run `kubectl rollout restart statefulset penumbra-devnet` and monitor the rollout.
 
-Then repeat the process for all validators, then all fullnodes. 
+Finally, download the migration archive you created: `kubectl cp penumbra-devnet-val-0:/penumbra-config/penumbra-devnet-val/pd-migrated-state-archive.tar.gz -c pd pd-migrated-state-archive.tar.gz` and `scp` it to snapshots.penumbra.zone, and place in the `/var/www/snapshots/testnet/` dir.
