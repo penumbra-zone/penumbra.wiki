@@ -3,6 +3,7 @@ This wiki page temporarily supersedes the docs at https://guide.penumbra.zone/ma
 * Penumbra testnet <-> Osmosis testnet
 * Penumbra testnet <-> Noble testnet
 
+### Configuring hermes on a fresh chain
 If you need to update Hermes, e.g. after a release, follow these steps:
 
 1. Log into Hermes box: `ssh <username>@hermes.penumbra.zone`
