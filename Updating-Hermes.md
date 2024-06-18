@@ -19,7 +19,7 @@ Hermes for the testnet is hosted on a VM accessible to PL team members.
 When a chain upgrade occurs, we want to preserve existing IBC clients and channels. This maintenance uses the [genesis-restart](https://hermes.informal.systems/advanced/troubleshooting/genesis-restart.html?highlight=genesis%20restart#updating-a-client-after-a-genesis-restart-without-ibc-upgrade-proposal) functionality in Hermes, and requires the use of an "archive node," i.e. a node running the pre-upgrade version of the software. 
 
 0. Implement https://github.com/penumbra-zone/penumbra/issues/4494
-1. Run a one-off invocation to bridge the upgrade boundary, pointing at the archive node: `cargo run --release --bin hermes -- --config config-penumbra-noble.toml update client --archive-address http://localhost:26657/ --restart-height 222200 --host-chain grand-1 --client 07-tendermint-257`
+1. Run a one-off invocation to bridge the upgrade boundary, pointing at the archive node: `cargo run --release --bin hermes -- --config /var/www/config-penumbra-noble.toml update client --archive-address http://localhost:26657/ --restart-height 222200 --host-chain grand-1 --client 07-tendermint-257`
 2. Then restart the normal hermes services.
 
 
@@ -28,10 +28,10 @@ When a chain upgrade occurs, we want to preserve existing IBC clients and channe
 Prior to a chain upgrade occurring, we may want to force a client update, to ensure that the channels stay open for the entirety of the trusting period window:
 
 ```
-cargo run --release --bin hermes -- --config config-penumbra-osmosis-polkachu.toml update client --host-chain penumbra-testnet-deimos-8 --client 07-tendermint-4
-cargo run --release --bin hermes -- --config config-penumbra-noble.toml update client --host-chain grand-1 --client 07-tendermint-257
-cargo run --release --bin hermes -- --config config-penumbra-osmosis-polkachu.toml update client --host-chain osmo-test-5 --client 07-tendermint-3518
-cargo run --release --bin hermes -- --config config-penumbra-noble.toml update client --host-chain penumbra-testnet-deimos-8 --client 07-tendermint-9
+cargo run --release --bin hermes -- --config /var/www/config-penumbra-osmosis.toml update client --host-chain penumbra-testnet-deimos-8 --client 07-tendermint-4
+cargo run --release --bin hermes -- --config /var/www/config-penumbra-noble.toml update client --host-chain grand-1 --client 07-tendermint-257
+cargo run --release --bin hermes -- --config /var/www/config-penumbra-osmosis.toml update client --host-chain osmo-test-5 --client 07-tendermint-3518
+cargo run --release --bin hermes -- --config /var/www/config-penumbra-noble.toml update client --host-chain penumbra-testnet-deimos-8 --client 07-tendermint-9
 ```
 
 ### Configuring hermes on a fresh chain
@@ -39,7 +39,7 @@ If you need to update Hermes, e.g. after a release, follow these steps:
 
 0. Make sure the Penumbra deps are correct, they may need to be bumped.
 1. Update config TOML file with appropriate chain id.
-2. `cargo run --release --bin hermes -- --config config-penumbra-osmosis.toml create channel --a-chain $PENUMBRA_TESTNET_CHAIN_ID --b-chain osmo-test-5 --a-port transfer --b-port transfer --new-client-connection`. Document that info! You'll need it to update the docs, e.g. https://guide.penumbra.zone/main/pcli/transaction.html#ibc-withdrawals
+2. `cargo run --release --bin hermes -- --config /var/www/config-penumbra-osmosis.toml create channel --a-chain $PENUMBRA_TESTNET_CHAIN_ID --b-chain osmo-test-5 --a-port transfer --b-port transfer --new-client-connection`. Document that info! You'll need it to update the docs, e.g. https://guide.penumbra.zone/main/pcli/transaction.html#ibc-withdrawals
 9. `exit` to drop back to normal user
 10. `sudo vim /etc/systemd/system/hermes.service` and verify the config path is correct.
 11. `sudo systemctl daemon-reload && sudo systemctl restart hermes`
