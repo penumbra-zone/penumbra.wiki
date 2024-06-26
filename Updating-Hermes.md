@@ -18,8 +18,8 @@ Hermes for the testnet is hosted on a VM accessible to PL team members.
 ### Updating hermes after a chain upgrade
 When a chain upgrade occurs, we want to preserve existing IBC clients and channels. This maintenance uses the [genesis-restart](https://hermes.informal.systems/advanced/troubleshooting/genesis-restart.html?highlight=genesis%20restart#updating-a-client-after-a-genesis-restart-without-ibc-upgrade-proposal) functionality in Hermes, and requires the use of an "archive node," i.e. a node running the pre-upgrade version of the software. 
 
-0. Implement https://github.com/penumbra-zone/penumbra/issues/4494
-1. Run a one-off invocation to bridge the upgrade boundary, pointing at the archive node: `cargo run --release --bin hermes -- --config /var/www/config-penumbra-noble.toml update client --archive-address http://localhost:26657/ --restart-height 222200 --host-chain grand-1 --client 07-tendermint-257`
+0. Set up an archive node on the pre-upgrade chain, with the pre-upgrade version of pd, as described here: https://guide.penumbra.zone/node/pd/indexing-events.html#rebuilding-an-index-database-from-scratch
+1. Run a one-off invocation to bridge the upgrade boundary, pointing at the archive node: `cargo run --release --bin hermes -- --config /var/www/config-penumbra-noble.toml update client --archive-address http://localhost:26657/ --restart-height 222200 --host-chain grand-1 --client 07-tendermint-257` (as described here https://hermes.informal.systems/advanced/troubleshooting/genesis-restart.html)
 2. Then restart the normal hermes services.
 
 
